@@ -129,10 +129,10 @@ export function stageShotScene(name, game) {
   game.state.lapBannerTimer = 0;
 
   const player = karts[0];
-  placeOnTrack(player, track, 0.962, 12, -0.32);
+  placeOnTrack(player, track, 0.967, 22, -0.18);
   player.lap = 2;
   player.maxCheckpoint = 3;
-  player.progress = 1.962;
+  player.progress = 1.967;
   player.drifting = true;
   player.driftDir = -1;
   player.driftCharge = 1.28;
@@ -142,49 +142,52 @@ export function stageShotScene(name, game) {
   player.boostTimer = 0.28;
   player.boostPower = 185;
   player.speed = 592;
-  player.vx = Math.cos(player.angle + 0.24) * 592;
-  player.vy = Math.sin(player.angle + 0.24) * 592;
+  player.vx = Math.cos(player.angle + 0.22) * 592;
+  player.vy = Math.sin(player.angle + 0.22) * 592;
 
-  // Leader racing ahead past the item row!
-  placeOnTrack(karts[1], track, 0.008, -34); karts[1].lap = 2; karts[1].maxCheckpoint = 3; karts[1].progress = 2.008;
-  // Flanking rival chasing right behind on the right lane.
-  placeOnTrack(karts[2], track, 0.985, 68); karts[2].lap = 2; karts[2].maxCheckpoint = 3; karts[2].progress = 1.945;
-  // Lemon rival further ahead? Actually chasing right behind leader so player is crisp 2nd/7!
-  placeOnTrack(karts[3], track, 0.996, -68); karts[3].lap = 2; karts[3].maxCheckpoint = 3; karts[3].progress = 1.950;
-  // Matcha rival cutting the inner citrus apex boardwalk shortcut!
-  const apxPt = track.apexPath[12];
+  // Leader racing cleanly ahead past the ? item row!
+  placeOnTrack(karts[1], track, 0.023, -30); karts[1].lap = 2; karts[1].maxCheckpoint = 3; karts[1].progress = 2.023;
+  // Teal rival pulled cleanly onto the boardwalk ramp well clear of the ? box row & beveled >>> apron!
+  const breePt = track.apexPath[20];
+  karts[2].x = breePt.x; karts[2].y = breePt.y; karts[2].angle = breePt.angle;
+  karts[2].lap = 2; karts[2].maxCheckpoint = 3; karts[2].progress = 1.944; karts[2].surface = 'boardwalk';
+  karts[2].speed = 540; karts[2].vx = Math.cos(breePt.angle) * 540; karts[2].vy = Math.sin(breePt.angle) * 540;
+  // Lemon rival staggered on the upper-left lane chasing toward the ? item row.
+  placeOnTrack(karts[3], track, 0.989, -74); karts[3].lap = 2; karts[3].maxCheckpoint = 3; karts[3].progress = 1.950;
+  // Matcha rival cutting lower down the citrus apex boardwalk shortcut!
+  const apxPt = track.apexPath[13];
   karts[5].x = apxPt.x; karts[5].y = apxPt.y; karts[5].angle = apxPt.angle;
   karts[5].lap = 2; karts[5].maxCheckpoint = 3; karts[5].progress = 1.930; karts[5].surface = 'boardwalk';
   applyBoost(karts[5], 0.6, 190);
   // Grape rival cleanly separated right & back spinning out with dizzy stars behind banana peel!
-  placeOnTrack(karts[4], track, 0.946, 86); karts[4].lap = 2; karts[4].maxCheckpoint = 3; karts[4].progress = 1.918;
+  placeOnTrack(karts[4], track, 0.942, 72); karts[4].lap = 2; karts[4].maxCheckpoint = 3; karts[4].progress = 1.918;
   triggerSpin(karts[4], 0.72);
   karts[4].spinTimer = 0.42;
   karts[4].spinAngleOffset = 2.5;
-  // Coco rival chasing behind-left on the racing line.
-  placeOnTrack(karts[6], track, 0.940, -68); karts[6].lap = 2; karts[6].maxCheckpoint = 3; karts[6].progress = 1.908;
+  // Coco rival trailing cleanly south-left below 'CUT' so 'CUT' + boost pad remain unobstructed.
+  placeOnTrack(karts[6], track, 0.935, -48); karts[6].lap = 2; karts[6].maxCheckpoint = 3; karts[6].progress = 1.908;
 
-  // Banana peel clearly behind spinning rival + a bright rocket streaking ahead!
-  itemWorld.hazards.push({ id: 701, kind: ITEMS.BANANA, ownerId: karts[2].id, x: karts[4].x + 12, y: karts[4].y + 46, age: 1.5 });
-  itemWorld.hazards.push({ id: 702, kind: ITEMS.BANANA, ownerId: karts[1].id, x: player.x - 16, y: player.y - 190, age: 3.1 });
+  // Banana peel behind spinning rival + a bright rocket streaking down the upper-right lane!
+  itemWorld.hazards.push({ id: 701, kind: ITEMS.BANANA, ownerId: karts[2].id, x: karts[4].x + 12, y: karts[4].y + 44, age: 1.5 });
+  itemWorld.hazards.push({ id: 702, kind: ITEMS.BANANA, ownerId: karts[1].id, x: karts[1].x + 28, y: karts[1].y + 42, age: 3.1 });
   itemWorld.rockets.push({
     id: 703,
     ownerId: karts[2].id,
     targetId: karts[1].id,
-    x: karts[2].x - 36,
-    y: karts[2].y - 108,
-    angle: karts[2].angle - 0.14,
+    x: karts[1].x + 68,
+    y: karts[1].y + 24,
+    angle: karts[1].angle - 0.14,
     speed: 780,
     life: 2.0,
   });
 
   // Paint rich real tire skid arcs behind the drifting player!
   for (let i = 18; i >= 0; i -= 1) {
-    const u = ((0.962 - i * 0.0021) + 1) % 1;
+    const u = ((0.967 - i * 0.0021) + 1) % 1;
     const s = track.pointOnSpline(u);
-    const ox = s.x + s.nx * (12 + i * 1.4);
-    const oy = s.y + s.ny * (12 + i * 1.4);
-    game.pushSkidPair(ox, oy, s.angle - 0.25, 0.65 - i * 0.025);
+    const ox = s.x + s.nx * (22 + i * 1.4);
+    const oy = s.y + s.ny * (22 + i * 1.4);
+    game.pushSkidPair(ox, oy, s.angle - 0.22, 0.62 - i * 0.025);
   }
   for (let i = 0; i < 16; i += 1) {
     game.emitDriftSparks(player);

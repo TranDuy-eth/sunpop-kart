@@ -232,15 +232,21 @@ export function createHud() {
       ctx.fillText(`DRIFT x${player.driftTier} BOOST`, sx + spW * 0.5, sy - 16);
     }
 
-    // Bottom-left compact key legend chip.
+    // Compact bottom-left micro controls-hint pill (subtle so the cover art breathes).
     if (!compact) {
-      const hint = 'WASD/Arrows · Shift Drift · Space Item';
-      ctx.font = '800 10px "Trebuchet MS", sans-serif';
-      const hw = Math.max(216, ctx.measureText(hint).width + 24);
-      pill(ctx, 14, h - 34, hw, 22, 10, 'rgba(255,248,235,0.90)', PALETTE.uiInk, 2);
+      const hint = 'WASD · Shift Drift · Space Item';
+      ctx.font = '800 8.5px "Trebuchet MS", sans-serif';
+      const hw = Math.round(ctx.measureText(hint).width + 16);
+      ctx.fillStyle = 'rgba(255,248,235,0.78)';
+      ctx.strokeStyle = 'rgba(58,35,71,0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(12, h - 26, hw, 17, 8);
+      ctx.fill();
+      ctx.stroke();
       ctx.fillStyle = PALETTE.uiInk;
       ctx.textAlign = 'left';
-      ctx.fillText(hint, 26, h - 22);
+      ctx.fillText(hint, 20, h - 17);
       ctx.textAlign = 'center';
     }
 

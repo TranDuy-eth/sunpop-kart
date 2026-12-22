@@ -138,6 +138,12 @@ export function buildTrack(seed = 7) {
   const apexHalfWidth = 60;
 
   const lagoonPool = { x: 470, y: -1020, rx: 470, ry: 230, rot: 0.14 };
+  // Decorative foaming coastal coves strictly outside the driving corridor.
+  const sideCoves = [
+    { x: -1690, y: 500, rx: 122, ry: 78, rot: -0.2 },
+    { x: -1695, y: -115, rx: 128, ry: 82, rot: 0.2 },
+    { x: 520, y: -415, rx: 126, ry: 82, rot: 0.34 },
+  ];
   const sandZones = [
     { x: -1160, y: -960, rx: 320, ry: 170, rot: -0.6 },
     { x: 1080, y: -1040, rx: 430, ry: 260, rot: 0.4 },
@@ -154,7 +160,7 @@ export function buildTrack(seed = 7) {
     { u: 0.23, offset: -40, width: 70, length: 90 },
     { u: 0.47, offset: 36, width: 72, length: 90 },
     { u: 0.67, offset: 0, width: 76, length: 92 },
-    { u: 0.958, offset: -46, width: 72, length: 94 },
+    { u: 0.964, offset: -58, width: 68, length: 88 },
   ].map((p) => {
     const s = pointOnSpline(samples, p.u);
     return { x: s.x + s.nx * p.offset, y: s.y + s.ny * p.offset, angle: s.angle, width: p.width, length: p.length, isShortcut: false };
@@ -194,7 +200,7 @@ export function buildTrack(seed = 7) {
     { u: 0.32, count: 4, spread: 62 },
     { u: 0.515, count: 4, spread: 62 },
     { u: 0.715, count: 4, spread: 64 },
-    { u: 0.978, count: 4, spread: 60 },
+    { u: 0.009, count: 4, spread: 56 },
   ];
   const itemSpawns = [];
   let boxId = 0;
@@ -266,10 +272,30 @@ export function buildTrack(seed = 7) {
   props.push(
     { x: -1620, y: -420, angle: 0, kind: 'windmill', color: '#FF9F1C', scale: 1.2 },
     { x: 1580, y: 380, angle: 0.4, kind: 'windmill', color: '#FF4D6D', scale: 1.1 },
-    { x: -580, y: -460, angle: 0, kind: 'balloon', color: '#FF4D6D', altColor: '#FFD166', height: 220, phase: 0.4 },
-    { x: 240, y: 520, angle: 0, kind: 'balloon', color: '#2EC4B6', altColor: '#FFF3E4', height: 260, phase: 1.7 },
-    { x: -1480, y: 740, angle: 0, kind: 'balloon', color: '#8E54E9', altColor: '#FFD166', height: 205, phase: 2.8 },
-    { x: 760, y: -1580, angle: 0, kind: 'balloon', color: '#FF9F1C', altColor: '#FFF3E4', height: 240, phase: 4.1 },
+    { x: -1535, y: 555, kind: 'lighthouse', scale: 0.94 },
+    { x: -1635, y: 115, kind: 'lighthouse', scale: 0.96 },
+    { x: -820, y: 340, kind: 'ferrisWheel', scale: 0.95 },
+    { x: -685, y: 115, kind: 'ferrisWheel', scale: 0.98 },
+    { x: -1415, y: 675, kind: 'bunting', color: '#FF4D6D', scale: 0.95 },
+    { x: -825, y: 485, kind: 'bunting', color: '#2EC4B6', scale: 0.92 },
+    { x: -1485, y: 245, kind: 'bunting', color: '#FF9F1C', scale: 0.95 },
+    { x: -615, y: 260, kind: 'bunting', color: '#8E54E9', scale: 0.95 },
+    { x: 580, y: -550, kind: 'bunting', color: '#FF4D6D', scale: 0.95 },
+    { x: -1625, y: 635, kind: 'umbrella', color: '#FF4D6D', scale: 0.94, towel: true },
+    { x: -1485, y: 425, kind: 'umbrella', color: '#2EC4B6', scale: 0.92, towel: true },
+    { x: -735, y: 565, kind: 'umbrella', color: '#FF9F1C', scale: 0.98, towel: true },
+    { x: -760, y: 710, kind: 'umbrella', color: '#8E54E9', scale: 0.95, towel: true },
+    { x: -1515, y: -75, kind: 'umbrella', color: '#FFD166', scale: 0.95, towel: true },
+    { x: -650, y: -35, kind: 'umbrella', color: '#FF4D6D', scale: 0.95, towel: true },
+    { x: 465, y: -495, kind: 'umbrella', color: '#2EC4B6', scale: 1.0, towel: true },
+    { x: 645, y: -445, kind: 'umbrella', color: '#FF9F1C', scale: 0.95, towel: true },
+    { x: -1720, y: 580, kind: 'palm', scale: 1.05 },
+    { x: -1560, y: 195, kind: 'palm', scale: 0.95 },
+    { x: 390, y: -420, kind: 'palm', scale: 1.0 },
+    { x: -580, y: -460, angle: 0, kind: 'balloon', color: '#FF4D6D', altColor: '#FFD166', height: 240, phase: 0.4 },
+    { x: 240, y: 520, angle: 0, kind: 'balloon', color: '#2EC4B6', altColor: '#FFF3E4', height: 265, phase: 1.7 },
+    { x: -1680, y: 960, angle: 0, kind: 'balloon', color: '#8E54E9', altColor: '#FFD166', height: 220, phase: 2.8 },
+    { x: 760, y: -1580, angle: 0, kind: 'balloon', color: '#FF9F1C', altColor: '#FFF3E4', height: 245, phase: 4.1 },
   );
 
   // Add festive striped umbrellas and lollipop candy trees.
@@ -282,6 +308,7 @@ export function buildTrack(seed = 7) {
     if (nearestOnPolyline(lagoonPath, px, py, false).dist < shortcutHalfWidth + 68) continue;
     if (nearestOnPolyline(apexPath, px, py, false).dist < apexHalfWidth + 68) continue;
     if (inEllipse(px, py, lagoonPool, 1.02)) continue;
+    if (sideCoves.some((c) => inEllipse(px, py, c, 1.28))) continue;
     if (props.some((p) => Math.hypot(p.x - px, p.y - py) < 105)) continue;
     const onSand = sandZones.some((z) => inEllipse(px, py, z, 0.96));
     if (onSand) {
@@ -304,6 +331,7 @@ export function buildTrack(seed = 7) {
     shortcutHalfWidth,
     apexHalfWidth,
     lagoonPool,
+    sideCoves,
     sandZones,
     finish,
     finishU,
