@@ -83,17 +83,17 @@ function snapCamera() {
   if (state.screen === 'menu') {
     const s = track.finish;
     camera.x = s.x;
-    camera.y = s.y + 115;
+    camera.y = s.y + 185;
     camera.angle = s.angle;
-    camera.zoom = 0.62;
+    camera.zoom = 0.57;
     return;
   }
   if (state.screen === 'podium') {
     const s = track.finish;
     camera.x = s.x;
-    camera.y = s.y + 30;
+    camera.y = s.y + 82;
     camera.angle = s.angle;
-    camera.zoom = 0.78;
+    camera.zoom = 0.72;
     return;
   }
   const ahead = player.drifting ? CAMERA.lookAhead * 0.95 : CAMERA.lookAhead;
@@ -110,17 +110,17 @@ function updateCamera(dt) {
     const s = track.finish;
     const sway = Math.sin(state.animTime * 0.45) * 0.04;
     camera.x += (s.x - camera.x) * Math.min(1, dt * 3);
-    camera.y += (s.y + 115 - camera.y) * Math.min(1, dt * 3);
+    camera.y += (s.y + 185 - camera.y) * Math.min(1, dt * 3);
     camera.angle = s.angle + sway;
-    camera.zoom += (0.62 - camera.zoom) * Math.min(1, dt * 3);
+    camera.zoom += (0.57 - camera.zoom) * Math.min(1, dt * 3);
     return;
   }
   if (state.screen === 'podium') {
     const s = track.finish;
     camera.x += (s.x - camera.x) * Math.min(1, dt * 3);
-    camera.y += (s.y + 30 - camera.y) * Math.min(1, dt * 3);
+    camera.y += (s.y + 82 - camera.y) * Math.min(1, dt * 3);
     camera.angle += normalizeAngle(s.angle - camera.angle) * Math.min(1, dt * 3);
-    camera.zoom += (0.78 - camera.zoom) * Math.min(1, dt * 3);
+    camera.zoom += (0.72 - camera.zoom) * Math.min(1, dt * 3);
     return;
   }
   const angleDiff = normalizeAngle(player.angle - camera.angle);

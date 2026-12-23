@@ -94,7 +94,7 @@ export function createRenderer(canvas) {
       } else {
         for (const k of state.karts) {
           const pt = proj.project(k.x, k.y, 0);
-          drawList.push({ depth: pt.depth + 8, fn: () => drawKartSprite(ctx, k, proj, state.animTime) });
+          drawList.push({ depth: pt.depth + 8, fn: () => drawKartSprite(ctx, k, proj, state.animTime, 0, state.screen === 'race') });
         }
       }
 

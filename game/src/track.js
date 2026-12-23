@@ -32,9 +32,9 @@ const SHORTCUT_LAGOON_POINTS = [
 
 const SHORTCUT_APEX_POINTS = [
   { x: -720, y: 1090 },
-  { x: -820, y: 800 },
-  { x: -960, y: 615 },
-  { x: -1120, y: 500 },
+  { x: -820, y: 810 },
+  { x: -975, y: 625 },
+  { x: -1072, y: 472 },
 ];
 
 function catmullRom(p0, p1, p2, p3, t) {
@@ -200,7 +200,7 @@ export function buildTrack(seed = 7) {
     { u: 0.32, count: 4, spread: 62 },
     { u: 0.515, count: 4, spread: 62 },
     { u: 0.715, count: 4, spread: 64 },
-    { u: 0.009, count: 4, spread: 56 },
+    { u: 0.000, count: 4, spread: 56 },
   ];
   const itemSpawns = [];
   let boxId = 0;
@@ -273,9 +273,7 @@ export function buildTrack(seed = 7) {
     { x: -1620, y: -420, angle: 0, kind: 'windmill', color: '#FF9F1C', scale: 1.2 },
     { x: 1580, y: 380, angle: 0.4, kind: 'windmill', color: '#FF4D6D', scale: 1.1 },
     { x: -1535, y: 555, kind: 'lighthouse', scale: 0.94 },
-    { x: -1635, y: 115, kind: 'lighthouse', scale: 0.96 },
-    { x: -820, y: 340, kind: 'ferrisWheel', scale: 0.95 },
-    { x: -685, y: 115, kind: 'ferrisWheel', scale: 0.98 },
+    { x: -805, y: 315, kind: 'ferrisWheel', scale: 1.02 },
     { x: -1415, y: 675, kind: 'bunting', color: '#FF4D6D', scale: 0.95 },
     { x: -825, y: 485, kind: 'bunting', color: '#2EC4B6', scale: 0.92 },
     { x: -1485, y: 245, kind: 'bunting', color: '#FF9F1C', scale: 0.95 },
@@ -287,6 +285,8 @@ export function buildTrack(seed = 7) {
     { x: -760, y: 710, kind: 'umbrella', color: '#8E54E9', scale: 0.95, towel: true },
     { x: -1515, y: -75, kind: 'umbrella', color: '#FFD166', scale: 0.95, towel: true },
     { x: -650, y: -35, kind: 'umbrella', color: '#FF4D6D', scale: 0.95, towel: true },
+    { x: -710, y: 120, kind: 'umbrella', color: '#2EC4B6', scale: 0.96, towel: true },
+    { x: -1615, y: 125, kind: 'palm', scale: 1.02 },
     { x: 465, y: -495, kind: 'umbrella', color: '#2EC4B6', scale: 1.0, towel: true },
     { x: 645, y: -445, kind: 'umbrella', color: '#FF9F1C', scale: 0.95, towel: true },
     { x: -1720, y: 580, kind: 'palm', scale: 1.05 },
@@ -309,7 +309,7 @@ export function buildTrack(seed = 7) {
     if (nearestOnPolyline(apexPath, px, py, false).dist < apexHalfWidth + 68) continue;
     if (inEllipse(px, py, lagoonPool, 1.02)) continue;
     if (sideCoves.some((c) => inEllipse(px, py, c, 1.28))) continue;
-    if (props.some((p) => Math.hypot(p.x - px, p.y - py) < 105)) continue;
+    if (props.some((p) => Math.hypot(p.x - px, p.y - py) < (p.kind === 'grandstand' ? 165 : p.kind === 'ferrisWheel' || p.kind === 'lighthouse' ? 130 : 105))) continue;
     const onSand = sandZones.some((z) => inEllipse(px, py, z, 0.96));
     if (onSand) {
       props.push({ x: px, y: py, kind: i % 3 === 0 ? 'palm' : 'umbrella', color: umbrellaColors[i % umbrellaColors.length], scale: rng.range(0.85, 1.2) });

@@ -128,18 +128,18 @@ export function drawDriftSparkFan(ctx, kartScale, driftTier, driftDir, animTime)
 
     // 3 fanning curved tapered ribbons sweeping outward asymmetrically away from the exhaust center.
     for (let i = 0; i < 3; i += 1) {
-      const spread = (side * (0.48 + i * 0.28) + dirBias * 0.14 + Math.sin(animTime * 28 + i * 2.1 + side) * 0.12);
-      const len = (17 + driftTier * 7 + (i === 1 ? 8 : 0)) * kartScale;
+      const spread = (side * (0.52 + i * 0.30) + dirBias * 0.16 + Math.sin(animTime * 28 + i * 2.1 + side) * 0.12);
+      const len = (22 + driftTier * 8 + (i === 1 ? 10 : 0)) * kartScale;
       const ex = sx - Math.cos(spread) * len;
       const ey = sy + Math.sin(spread) * len;
       const cx = sx - Math.cos(spread * 0.55) * len * 0.56;
-      const cy = sy + Math.sin(spread * 0.55) * len * 0.44 + side * 4 * kartScale;
-      const hw = (2.8 + driftTier * 0.55) * kartScale;
+      const cy = sy + Math.sin(spread * 0.55) * len * 0.44 + side * 5 * kartScale;
+      const hw = (3.4 + driftTier * 0.65) * kartScale;
       ctx.fillStyle = i === 1 ? '#FFFFFF' : col;
       ctx.beginPath();
-      ctx.moveTo(sx, sy - hw * 0.7);
-      ctx.quadraticCurveTo(cx, cy - hw * 0.45, ex, ey);
-      ctx.quadraticCurveTo(cx, cy + hw * 0.45, sx, sy + hw * 0.7);
+      ctx.moveTo(sx, sy - hw * 0.75);
+      ctx.quadraticCurveTo(cx, cy - hw * 0.5, ex, ey);
+      ctx.quadraticCurveTo(cx, cy + hw * 0.5, sx, sy + hw * 0.75);
       ctx.closePath();
       ctx.fill();
     }
@@ -184,7 +184,7 @@ export function drawParticles(ctx, particles, proj) {
     const pt = proj.project(p.x, p.y, p.z);
     const a = Math.max(0, Math.min(1, p.life / p.maxLife));
     ctx.save();
-    ctx.globalAlpha = p.kind === 'smoke' ? a * 0.24 : a;
+    ctx.globalAlpha = p.kind === 'smoke' ? a * 0.34 : a;
     ctx.fillStyle = p.color;
     if (p.kind === 'confetti') {
       ctx.translate(pt.x, pt.y);

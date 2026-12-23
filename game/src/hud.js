@@ -226,27 +226,37 @@ export function createHud() {
     ctx.fillText('KM/H', sx + spW * 0.5, sy + 58);
 
     if (player.drifting && player.driftTier > 0) {
-      pill(ctx, sx, sy - 28, spW, 22, 10, DRIFT.tierColors[player.driftTier], PALETTE.uiInk, 2);
+      const by = sy - 35;
+      pill(ctx, sx - 6, by, spW + 6, 25, 11, DRIFT.tierColors[player.driftTier], PALETTE.uiInk, 2);
       ctx.fillStyle = PALETTE.uiInk;
-      ctx.font = '900 11px "Trebuchet MS", sans-serif';
-      ctx.fillText(`DRIFT x${player.driftTier} BOOST`, sx + spW * 0.5, sy - 16);
+      ctx.font = '900 10.5px "Trebuchet MS", sans-serif';
+      ctx.fillText(`DRIFT x${player.driftTier} BOOST`, sx + spW * 0.5 - 12, by + 13);
+      for (let t = 0; t < 3; t += 1) {
+        ctx.fillStyle = t < player.driftTier ? '#FFF8EB' : 'rgba(58,35,71,0.32)';
+        ctx.strokeStyle = PALETTE.uiInk;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(sx + spW - 26 + t * 9, by + 12.5, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
     }
 
     // Compact bottom-left micro controls-hint pill (subtle so the cover art breathes).
     if (!compact) {
       const hint = 'WASD · Shift Drift · Space Item';
-      ctx.font = '800 8.5px "Trebuchet MS", sans-serif';
+      ctx.font = '800 9.5px "Trebuchet MS", sans-serif';
       const hw = Math.round(ctx.measureText(hint).width + 16);
-      ctx.fillStyle = 'rgba(255,248,235,0.78)';
-      ctx.strokeStyle = 'rgba(58,35,71,0.55)';
-      ctx.lineWidth = 1.5;
+      ctx.fillStyle = 'rgba(255,248,235,0.88)';
+      ctx.strokeStyle = 'rgba(58,35,71,0.68)';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(12, h - 26, hw, 17, 8);
+      ctx.roundRect(12, h - 27, hw, 18, 8);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = PALETTE.uiInk;
       ctx.textAlign = 'left';
-      ctx.fillText(hint, 20, h - 17);
+      ctx.fillText(hint, 20, h - 18);
       ctx.textAlign = 'center';
     }
 
@@ -292,12 +302,12 @@ export function createHud() {
     ctx.font = '800 12px "Trebuchet MS", sans-serif';
     ctx.fillText(`${TRACK_NAME.toUpperCase()}  •  7 RACERS  •  3 LAPS`, w * 0.5, 63);
 
-    // Compact bottom Kart Select bar + Play Race CTA leaving the entire 7-kart starting grid clear!
+    // Compact bottom Kart Select bar + Play Race CTA leaving all 7 grid karts clear!
     const barW = Math.min(720, w - 24);
-    const barH = 104;
+    const barH = 88;
     const bx = w * 0.5 - barW * 0.5;
-    const by = h - barH - 12;
-    pill(ctx, bx, by, barW, barH, 20, 'rgba(255, 248, 235, 0.94)', PALETTE.uiInk, 4);
+    const by = h - barH - 10;
+    pill(ctx, bx, by, barW, barH, 18, 'rgba(255, 248, 235, 0.94)', PALETTE.uiInk, 4);
 
     const playW = Math.min(138, barW * 0.22);
     const cardsArea = barW - playW - 28;
@@ -305,43 +315,42 @@ export function createHud() {
     for (let i = 0; i < RACERS.length; i += 1) {
       const r = RACERS[i];
       const cx = bx + 12 + i * (cardW + 6);
-      const cy = by + 12;
+      const cy = by + 9;
       const sel = state.selectedRacer === i;
-      pill(ctx, cx, cy, cardW, 80, 12, sel ? '#FFE9A8' : '#FFFFFF', sel ? '#FF4D6D' : PALETTE.uiInk, sel ? 3 : 1);
+      pill(ctx, cx, cy, cardW, 70, 11, sel ? '#FFE9A8' : '#FFFFFF', sel ? '#FF4D6D' : PALETTE.uiInk, sel ? 3 : 1);
       ctx.fillStyle = r.color;
       ctx.strokeStyle = PALETTE.uiInk;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(cx + cardW * 0.5, cy + 22, 13, 0, Math.PI * 2);
+      ctx.arc(cx + cardW * 0.5, cy + 18, 11.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 12px "Trebuchet MS", sans-serif';
-      ctx.fillText(String(r.number), cx + cardW * 0.5, cy + 23);
-      ctx.fillStyle = PALETTE.uiInk;
       ctx.font = '900 11px "Trebuchet MS", sans-serif';
-      ctx.fillText(r.name, cx + cardW * 0.5, cy + 45);
-      // Tiny speed stat bar.
+      ctx.fillText(String(r.number), cx + cardW * 0.5, cy + 19);
+      ctx.fillStyle = PALETTE.uiInk;
+      ctx.font = '900 10.5px "Trebuchet MS", sans-serif';
+      ctx.fillText(r.name, cx + cardW * 0.5, cy + 38);
       const spdFrac = (r.topSpeed - 515) / 60;
       ctx.fillStyle = '#E8DAC2';
-      ctx.fillRect(cx + 8, cy + 58, cardW - 16, 6);
+      ctx.fillRect(cx + 8, cy + 49, cardW - 16, 5);
       ctx.fillStyle = r.color;
-      ctx.fillRect(cx + 8, cy + 58, Math.max(8, (cardW - 16) * spdFrac), 6);
+      ctx.fillRect(cx + 8, cy + 49, Math.max(8, (cardW - 16) * spdFrac), 5);
       ctx.fillStyle = 'rgba(58,35,71,0.72)';
       ctx.font = '800 8px "Trebuchet MS", sans-serif';
-      ctx.fillText(r.tagline, cx + cardW * 0.5, cy + 72);
-      addBtn(cx, cy, cardW, 80, { type: 'selectKart', index: i });
+      ctx.fillText(r.tagline, cx + cardW * 0.5, cy + 62);
+      addBtn(cx, cy, cardW, 70, { type: 'selectKart', index: i });
     }
 
     const px = bx + barW - playW - 12;
-    const py = by + 18;
-    pill(ctx, px, py, playW, 68, 16, '#2EC4B6', PALETTE.uiInk, 4);
+    const py = by + 13;
+    pill(ctx, px, py, playW, 62, 15, '#2EC4B6', PALETTE.uiInk, 4);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '900 18px "Trebuchet MS", sans-serif';
-    ctx.fillText('RACE!', px + playW * 0.5, py + 28);
+    ctx.fillText('RACE!', px + playW * 0.5, py + 24);
     ctx.font = '800 10px "Trebuchet MS", sans-serif';
-    ctx.fillText('ENTER / CLICK', px + playW * 0.5, py + 49);
-    addBtn(px, py, playW, 68, { type: 'play' });
+    ctx.fillText('ENTER / CLICK', px + playW * 0.5, py + 44);
+    addBtn(px, py, playW, 62, { type: 'play' });
   }
 
   function drawPodiumHud(ctx, state, w, h) {
@@ -357,14 +366,14 @@ export function createHud() {
     ctx.font = '800 12px "Trebuchet MS", sans-serif';
     ctx.fillText(`${TRACK_NAME.toUpperCase()}  •  ${formatTime(state.raceTime)}`, w * 0.5, 55);
 
-    // Compact bottom standings bar keeping the 3-step podium & winners fully visible!
+    // Compact bottom standings bar keeping podium, winners, and celebrating crowd visible!
     const cardW = Math.min(720, w - 24);
-    const cardH = 122;
+    const cardH = 108;
     const cx = w * 0.5 - cardW * 0.5;
     const cy = h - cardH - 10;
     pill(ctx, cx, cy, cardW, cardH, 18, 'rgba(255, 248, 235, 0.94)', PALETTE.uiInk, 4);
 
-    // Show all 7 standings neatly in two compact columns + action buttons on right.
+    // All 7 standings in two crisp columns + action buttons on right.
     const tableW = cardW - 170;
     const colW = tableW * 0.5;
     for (let i = 0; i < sorted.length; i += 1) {
@@ -372,41 +381,41 @@ export function createHud() {
       const col = i < 4 ? 0 : 1;
       const row = i < 4 ? i : i - 4;
       const rx = cx + 14 + col * colW;
-      const ry = cy + 16 + row * 26;
+      const ry = cy + 16 + row * 23;
       if (k.isPlayer) {
         ctx.fillStyle = '#FFE9A8';
         ctx.beginPath();
-        ctx.roundRect(rx - 4, ry - 8, colW - 16, 22, 6);
+        ctx.roundRect(rx - 4, ry - 8, colW - 16, 20, 6);
         ctx.fill();
       }
       ctx.fillStyle = k.racer.color;
       ctx.beginPath();
-      ctx.arc(rx + 26, ry + 3, 6, 0, Math.PI * 2);
+      ctx.arc(rx + 26, ry + 2, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.textAlign = 'left';
       ctx.fillStyle = PALETTE.uiInk;
-      ctx.font = '900 12px "Trebuchet MS", sans-serif';
-      ctx.fillText(`${ordinal(i + 1)}`, rx, ry + 4);
-      ctx.fillText(`${k.name}`, rx + 38, ry + 4);
+      ctx.font = '900 11.5px "Trebuchet MS", sans-serif';
+      ctx.fillText(`${ordinal(i + 1)}`, rx, ry + 3);
+      ctx.fillText(`${k.name}`, rx + 38, ry + 3);
       ctx.textAlign = 'right';
-      ctx.font = '800 11px "Trebuchet MS", sans-serif';
+      ctx.font = '800 10.5px "Trebuchet MS", sans-serif';
       const tm = k.finished ? formatTime(k.finishTime) : 'RACING';
-      ctx.fillText(`${tm} · ${k.driftsBoosted}D`, rx + colW - 24, ry + 4);
+      ctx.fillText(`${tm} · ${k.driftsBoosted} drifts`, rx + colW - 22, ry + 3);
     }
     ctx.textAlign = 'center';
 
     const btnX = cx + cardW - 148;
-    pill(ctx, btnX, cy + 18, 134, 40, 12, '#2EC4B6', PALETTE.uiInk, 3);
+    pill(ctx, btnX, cy + 14, 134, 36, 12, '#2EC4B6', PALETTE.uiInk, 3);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '900 14px "Trebuchet MS", sans-serif';
-    ctx.fillText('RACE AGAIN', btnX + 67, cy + 39);
-    addBtn(btnX, cy + 18, 134, 40, { type: 'restart' });
+    ctx.fillText('RACE AGAIN', btnX + 67, cy + 33);
+    addBtn(btnX, cy + 14, 134, 36, { type: 'restart' });
 
-    pill(ctx, btnX, cy + 68, 134, 38, 12, '#FF9F1C', PALETTE.uiInk, 3);
+    pill(ctx, btnX, cy + 58, 134, 36, 12, '#FF9F1C', PALETTE.uiInk, 3);
     ctx.fillStyle = PALETTE.uiInk;
     ctx.font = '900 13px "Trebuchet MS", sans-serif';
-    ctx.fillText('KART SELECT', btnX + 67, cy + 88);
-    addBtn(btnX, cy + 68, 134, 38, { type: 'menu' });
+    ctx.fillText('KART SELECT', btnX + 67, cy + 77);
+    addBtn(btnX, cy + 58, 134, 36, { type: 'menu' });
   }
 
   function drawPauseOverlay(ctx, w, h) {

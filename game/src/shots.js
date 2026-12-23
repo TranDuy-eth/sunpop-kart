@@ -85,19 +85,19 @@ export function stageShotScene(name, game) {
     player.item = ITEMS.BOOST;
     player.trackU = 0.38;
 
-    // Rivals ahead & flanking on the lagoon curve and shortcut.
+    // Rivals ahead & flanking on the lagoon curve and shortcut (proving shortcut vs main road).
     const r2 = lagPts[31];
     karts[2].x = r2.x - 10; karts[2].y = r2.y + 12; karts[2].angle = r2.angle;
     karts[2].lap = 3; karts[2].maxCheckpoint = 1; karts[2].progress = 2 + 0.42; karts[2].speed = 540;
     karts[2].vx = Math.cos(r2.angle) * 540; karts[2].vy = Math.sin(r2.angle) * 540;
 
-    placeOnTrack(karts[1], track, 0.36, -55); karts[1].lap = 3; karts[1].maxCheckpoint = 1; karts[1].progress = 2 + 0.35;
-    placeOnTrack(karts[3], track, 0.34, 48); karts[3].lap = 3; karts[3].maxCheckpoint = 1; karts[3].progress = 2 + 0.34;
-    placeOnTrack(karts[4], track, 0.40, -36); karts[4].lap = 3; karts[4].maxCheckpoint = 1; karts[4].progress = 2 + 0.36;
-    placeOnTrack(karts[5], track, 0.33, 24); karts[5].lap = 3; karts[5].maxCheckpoint = 1; karts[5].progress = 2 + 0.33;
-    placeOnTrack(karts[6], track, 0.31, -28); karts[6].lap = 3; karts[6].maxCheckpoint = 1; karts[6].progress = 2 + 0.31;
+    placeOnTrack(karts[1], track, 0.39, 10); karts[1].lap = 3; karts[1].maxCheckpoint = 1; karts[1].progress = 2 + 0.39;
+    placeOnTrack(karts[3], track, 0.37, 65); karts[3].lap = 3; karts[3].maxCheckpoint = 1; karts[3].progress = 2 + 0.36;
+    placeOnTrack(karts[4], track, 0.36, -32); karts[4].lap = 3; karts[4].maxCheckpoint = 1; karts[4].progress = 2 + 0.35;
+    placeOnTrack(karts[5], track, 0.36, 48); karts[5].lap = 3; karts[5].maxCheckpoint = 1; karts[5].progress = 2 + 0.35;
+    placeOnTrack(karts[6], track, 0.35, -36); karts[6].lap = 3; karts[6].maxCheckpoint = 1; karts[6].progress = 2 + 0.34;
 
-    // Active Honey Rocket streaking toward the rival right ahead!
+    // Active Honey Rocket streaking toward the rival right ahead + clear banana peel beside lane!
     itemWorld.rockets.push({
       id: 901,
       ownerId: player.id,
@@ -108,7 +108,7 @@ export function stageShotScene(name, game) {
       speed: 820,
       life: 1.9,
     });
-    itemWorld.hazards.push({ id: 902, kind: ITEMS.BANANA, ownerId: karts[2].id, x: lagPts[26].x - 28, y: lagPts[26].y + 20, age: 2.0 });
+    itemWorld.hazards.push({ id: 902, kind: ITEMS.BANANA, ownerId: karts[2].id, x: lagPts[28].x + 38, y: lagPts[28].y + 22, age: 2.0 });
 
     // Real simulation ticks advance particles, flames, and smoke trails.
     for (let i = 0; i < 16; i += 1) {
@@ -160,16 +160,16 @@ export function stageShotScene(name, game) {
   karts[5].lap = 2; karts[5].maxCheckpoint = 3; karts[5].progress = 1.930; karts[5].surface = 'boardwalk';
   applyBoost(karts[5], 0.6, 190);
   // Grape rival cleanly separated right & back spinning out with dizzy stars behind banana peel!
-  placeOnTrack(karts[4], track, 0.942, 72); karts[4].lap = 2; karts[4].maxCheckpoint = 3; karts[4].progress = 1.918;
+  placeOnTrack(karts[4], track, 0.946, 78); karts[4].lap = 2; karts[4].maxCheckpoint = 3; karts[4].progress = 1.918;
   triggerSpin(karts[4], 0.72);
   karts[4].spinTimer = 0.42;
   karts[4].spinAngleOffset = 2.5;
-  // Coco rival trailing cleanly south-left below 'CUT' so 'CUT' + boost pad remain unobstructed.
-  placeOnTrack(karts[6], track, 0.935, -48); karts[6].lap = 2; karts[6].maxCheckpoint = 3; karts[6].progress = 1.908;
+  // Coco rival clearly visible inside lower-left frame (no bottom clipping!).
+  placeOnTrack(karts[6], track, 0.950, -68); karts[6].lap = 2; karts[6].maxCheckpoint = 3; karts[6].progress = 1.908;
 
-  // Banana peel behind spinning rival + a bright rocket streaking down the upper-right lane!
-  itemWorld.hazards.push({ id: 701, kind: ITEMS.BANANA, ownerId: karts[2].id, x: karts[4].x + 12, y: karts[4].y + 44, age: 1.5 });
-  itemWorld.hazards.push({ id: 702, kind: ITEMS.BANANA, ownerId: karts[1].id, x: karts[1].x + 28, y: karts[1].y + 42, age: 3.1 });
+  // Unobstructed bright banana peels + honey rocket streaking toward the leader!
+  itemWorld.hazards.push({ id: 701, kind: ITEMS.BANANA, ownerId: karts[2].id, x: karts[4].x + 58, y: karts[4].y + 38, age: 1.5 });
+  itemWorld.hazards.push({ id: 702, kind: ITEMS.BANANA, ownerId: karts[1].id, x: karts[1].x - 78, y: karts[1].y + 24, age: 3.1 });
   itemWorld.rockets.push({
     id: 703,
     ownerId: karts[2].id,

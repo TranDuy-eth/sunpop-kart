@@ -20,7 +20,7 @@ const WHEEL_OFFSETS = [
   { x: -14, y: 18, front: false },
 ];
 
-export function drawKartSprite(ctx, k, proj, animTime, groundZ = 0) {
+export function drawKartSprite(ctx, k, proj, animTime, groundZ = 0, showTag = false) {
   const base = proj.project(k.x, k.y, groundZ);
   const body = proj.project(k.x, k.y, k.z + Math.sin(k.hopBounce * 24) * 5);
   const s = proj.zoom;
@@ -181,6 +181,30 @@ export function drawKartSprite(ctx, k, proj, animTime, groundZ = 0) {
     drawDizzyStars(ctx, kartScale, animTime);
     ctx.restore();
   }
+
+  if (showTag && k.isPlayer) {
+    const ty = body.y - (52 - Math.sin(animTime * 6) * 3) * kartScale;
+    ctx.save();
+    ctx.translate(body.x, ty);
+    ctx.fillStyle = '#FFF8EB';
+    ctx.strokeStyle = '#3A2347';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 7 * kartScale);
+    ctx.lineTo(-7.5 * kartScale, -4 * kartScale);
+    ctx.lineTo(7.5 * kartScale, -4 * kartScale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FF4D6D';
+    ctx.beginPath();
+    ctx.moveTo(0, 4 * kartScale);
+    ctx.lineTo(-4.2 * kartScale, -2 * kartScale);
+    ctx.lineTo(4.2 * kartScale, -2 * kartScale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 }
 
 function drawHelmetAccessory(ctx, r, ks) {
@@ -253,16 +277,18 @@ export function drawItemBox(ctx, box, proj, animTime) {
 
 export function drawBananaHazard(ctx, h, proj, animTime) {
   const p = proj.project(h.x, h.y, 4);
-  const s = proj.zoom;
+  const s = proj.zoom * 1.22;
   ctx.fillStyle = PALETTE.shadow;
   ctx.beginPath();
-  ctx.ellipse(p.x, p.y + 4 * s, 16 * s, 9 * s, 0, 0, Math.PI * 2);
+  ctx.ellipse(p.x, p.y + 5 * s, 17 * s, 9.5 * s, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.save();
   ctx.translate(p.x, p.y + Math.sin(animTime * 4 + h.id) * 2 * s);
+  ctx.fillStyle = 'rgba(255, 248, 224, 0.55)';
+  ctx.beginPath(); ctx.ellipse(0, 0, 17 * s, 12 * s, 0, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#3A2347';
-  ctx.lineWidth = Math.max(1.5, 2.2 * s);
+  ctx.lineWidth = Math.max(1.8, 2.4 * s);
   ctx.fillStyle = '#FFE047';
   for (const ang of [-0.7, 0.7, Math.PI]) {
     ctx.save();
@@ -318,11 +344,11 @@ export function drawPodiumScene(ctx, state, proj) {
   const sorted = [...state.karts].sort((a, b) => a.place - b.place);
   const s = proj.zoom;
   const steps = [
-    { rank: 0, ox: 0, oy: 36, h: 66, w: 126, color: '#FFD166', side: '#E09F00', label: '1' },
-    { rank: 1, ox: -130, oy: 48, h: 44, w: 114, color: '#DDE5F0', side: '#9EB0C7', label: '2' },
-    { rank: 2, ox: 130, oy: 54, h: 30, w: 114, color: '#E09B6B', side: '#B36D3E', label: '3' },
+    { rank: 0, ox: 0, oy: 66, h: 60, w: 126, color: '#FFD166', side: '#E09F00', label: '1' },
+    { rank: 1, ox: -132, oy: 74, h: 42, w: 114, color: '#DDE5F0', side: '#9EB0C7', label: '2' },
+    { rank: 2, ox: 132, oy: 78, h: 28, w: 114, color: '#E09B6B', side: '#B36D3E', label: '3' },
   ];
-  const restOffsets = [{ ox: -255, oy: 122 }, { ox: -98, oy: 158 }, { ox: 98, oy: 158 }, { ox: 255, oy: 122 }];
+  const restOffsets = [{ ox: -310, oy: 104 }, { ox: -222, oy: 162 }, { ox: 222, oy: 162 }, { ox: 310, oy: 104 }];
 
   for (let i = 3; i < sorted.length; i += 1) {
     const off = restOffsets[i - 3] || { ox: 0, oy: 180 };
@@ -361,7 +387,7 @@ export function drawPodiumScene(ctx, state, proj) {
     }
   }
 
-  const tr = proj.project(f.x + 68, f.y + 42, 108 + Math.sin(state.animTime * 3.5) * 4);
+  const tr = proj.project(f.x + 68, f.y + 70, 98 + Math.sin(state.animTime * 3.5) * 4);
   ctx.save();
   ctx.translate(tr.x, tr.y);
   ctx.fillStyle = '#FFD166';

@@ -24,17 +24,22 @@ function traceOpen(ctx, pts) {
 }
 
 export function drawSkyBackdrop(ctx, w, h, animTime, camAngle = -Math.PI / 2) {
-  const skyH = Math.round(h * 0.175);
+  const skyH = Math.round(h * 0.158);
   const px = ((camAngle + Math.PI / 2) * 140) % w;
 
-  // Soft sunlit sky gradient tapering gently into warm golden coastal air.
-  const grad = ctx.createLinearGradient(0, 0, 0, skyH + 34);
-  grad.addColorStop(0, '#5BC6F5');
-  grad.addColorStop(0.55, '#B2EBFC');
-  grad.addColorStop(0.88, '#FFECC8');
+  const grad = ctx.createLinearGradient(0, 0, 0, skyH + 14);
+  grad.addColorStop(0, '#50C2F7');
+  grad.addColorStop(0.58, '#AEEAFB');
+  grad.addColorStop(0.92, '#FFECC8');
   grad.addColorStop(1, 'rgba(255, 236, 200, 0)');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, skyH + 34);
+  ctx.fillRect(0, 0, w, skyH + 14);
+
+  const sunX = (((w * 0.5 - px * 0.16) % w) + w) % w;
+  ctx.fillStyle = 'rgba(255, 232, 130, 0.35)';
+  ctx.beginPath(); ctx.arc(sunX, skyH - 12, 34, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFF5B8';
+  ctx.beginPath(); ctx.arc(sunX, skyH - 12, 17, 0, Math.PI * 2); ctx.fill();
 
   // Layered fluffy cumulus clouds with warm cream tops and soft sky undersides.
   for (let i = 0; i < 6; i += 1) {
@@ -87,91 +92,43 @@ export function drawSkyBackdrop(ctx, w, h, animTime, camAngle = -Math.PI / 2) {
     ctx.fillRect(sx, skyH + (i % 3) * 3 - 2, 22, 1.8);
   }
 
-  // Distant silhouette landmarks perched on the coastal hills (lighthouse left, Ferris wheel right).
-  const lhX = (((w * 0.27 - px * 0.35) % w) + w) % w;
-  drawHorizonLighthouse(ctx, lhX, skyH - 7, 0.78);
-  const fwX = (((w * 0.73 - px * 0.35) % w) + w) % w;
-  drawHorizonFerrisWheel(ctx, fwX, skyH - 5, animTime, 0.85);
+  drawHorizonBoat(ctx, (((w * 0.64 - px * 0.35 + animTime * 3) % w) + w) % w, skyH - 2, '#FF5D73');
+  drawHorizonBoat(ctx, (((w * 0.31 - px * 0.28 - animTime * 2) % w) + w) % w, skyH - 1, '#FFD166');
 
-  const nearGrad = ctx.createLinearGradient(0, skyH - 14, 0, skyH + 42);
+  const nearGrad = ctx.createLinearGradient(0, skyH - 10, 0, skyH + 14);
   nearGrad.addColorStop(0, '#6BC482');
-  nearGrad.addColorStop(0.32, '#6BC482');
-  nearGrad.addColorStop(0.65, 'rgba(122, 210, 132, 0.42)');
+  nearGrad.addColorStop(0.55, '#6BC482');
   nearGrad.addColorStop(1, 'rgba(126, 214, 133, 0)');
   ctx.fillStyle = nearGrad;
   ctx.beginPath();
-  ctx.moveTo(0, skyH + 42);
+  ctx.moveTo(0, skyH + 14);
   for (let x = 0; x <= w; x += 22) {
-    const y = skyH - 2 + Math.sin((x + px * 0.55) * 0.012 + 2.1) * 10 + Math.cos((x + px * 0.55) * 0.025) * 4;
-    ctx.lineTo(x, y);
+    ctx.lineTo(x, skyH - 1 + Math.sin((x + px * 0.55) * 0.012 + 2.1) * 7 + Math.cos((x + px * 0.55) * 0.025) * 3);
   }
-  ctx.lineTo(w, skyH + 42);
+  ctx.lineTo(w, skyH + 14);
   ctx.closePath();
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(222, 250, 184, 0.56)';
+  ctx.strokeStyle = 'rgba(222, 250, 184, 0.65)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   for (let x = 0; x <= w; x += 22) {
-    const y = skyH - 1 + Math.sin((x + px * 0.55) * 0.012 + 2.1) * 10 + Math.cos((x + px * 0.55) * 0.025) * 4;
+    const y = skyH + Math.sin((x + px * 0.55) * 0.012 + 2.1) * 7 + Math.cos((x + px * 0.55) * 0.025) * 3;
     if (x === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   }
   ctx.stroke();
-
-  const seamGrad = ctx.createLinearGradient(0, skyH - 2, 0, skyH + 48);
-  seamGrad.addColorStop(0, 'rgba(255, 244, 214, 0.28)');
-  seamGrad.addColorStop(1, 'rgba(255, 244, 214, 0)');
-  ctx.fillStyle = seamGrad;
-  ctx.fillRect(0, skyH - 2, w, 50);
 }
 
-function drawHorizonLighthouse(ctx, x, y, sc) {
+function drawHorizonBoat(ctx, x, y, sailCol) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(sc, sc);
-  ctx.fillStyle = '#5CA87E';
-  ctx.beginPath();
-  ctx.ellipse(0, 6, 26, 10, 0, Math.PI, 0);
-  ctx.fill();
-  ctx.fillStyle = '#FFF5E4';
-  ctx.beginPath();
-  ctx.moveTo(-6, 4); ctx.lineTo(6, 4); ctx.lineTo(4, -22); ctx.lineTo(-4, -22);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#FF5D73';
-  ctx.fillRect(-5.2, -6, 10.4, 5);
-  ctx.fillRect(-4.5, -17, 9, 5);
-  ctx.fillStyle = '#FFE066';
-  ctx.fillRect(-3, -25, 6, 4);
-  ctx.fillStyle = '#FF4D6D';
-  ctx.beginPath(); ctx.arc(0, -25, 4.2, Math.PI, 0); ctx.fill();
-  ctx.restore();
-}
-
-function drawHorizonFerrisWheel(ctx, x, y, animTime, sc) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(sc, sc);
-  ctx.strokeStyle = 'rgba(58, 35, 71, 0.45)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(-12, 8); ctx.lineTo(0, -20); ctx.lineTo(12, 8);
-  ctx.stroke();
-  ctx.translate(0, -20);
-  ctx.strokeStyle = '#FFF5E4';
-  ctx.lineWidth = 2.6;
-  ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255, 245, 228, 0.72)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 8; i += 1) {
-    const a = animTime * 0.45 + (i * Math.PI) / 4;
-    const gx = Math.cos(a) * 17;
-    const gy = Math.sin(a) * 17;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(gx, gy); ctx.stroke();
-    ctx.fillStyle = ['#FF4D6D', '#FFD166', '#2EC4B6', '#8E54E9'][i % 4];
-    ctx.beginPath(); ctx.arc(gx, gy, 2.8, 0, Math.PI * 2); ctx.fill();
-  }
+  ctx.fillStyle = '#3A2347';
+  ctx.beginPath(); ctx.moveTo(-9, 1); ctx.lineTo(9, 1); ctx.lineTo(6, 5); ctx.lineTo(-6, 5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#FFF8EB';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -14); ctx.lineTo(8, -2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = sailCol;
+  ctx.beginPath(); ctx.moveTo(-1, -1); ctx.lineTo(-1, -11); ctx.lineTo(-7, -2); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 
@@ -209,9 +166,9 @@ function drawPoolEllipse(ctx, p, animTime, sandRim = 28) {
 }
 
 function drawBoardwalkApron(ctx, pt, dirSign, widthPx) {
-  const halfIn = widthPx * 0.52;
-  const halfOut = widthPx * 0.60;
-  const len = 46;
+  const halfIn = widthPx * 0.51;
+  const halfOut = widthPx * (dirSign < 0 ? 0.58 : 0.46);
+  const len = dirSign < 0 ? 44 : 28;
   ctx.save();
   ctx.translate(pt.x, pt.y);
   ctx.rotate(pt.angle + (dirSign < 0 ? Math.PI : 0));
@@ -487,27 +444,33 @@ export function drawGroundPlane(ctx, state, proj, textures) {
     ctx.restore();
   }
 
-  // Wooden striped jump ramps.
+  // Wooden striped 3D jump ramps with glowing cyan chevrons.
   for (const rm of track.ramps) {
     ctx.save();
     ctx.translate(rm.x, rm.y);
     ctx.rotate(rm.angle);
-    ctx.fillStyle = 'rgba(32, 18, 44, 0.35)';
-    ctx.fillRect(-rm.length * 0.45, -rm.width * 0.5 + 8, rm.length, rm.width);
-    const rg = ctx.createLinearGradient(-rm.length * 0.5, 0, rm.length * 0.5, 0);
-    rg.addColorStop(0, '#B36D28');
-    rg.addColorStop(1, '#FFD166');
+    const hl = rm.length * 0.5;
+    const hw = rm.width * 0.5;
+    ctx.fillStyle = 'rgba(32, 18, 44, 0.40)';
+    ctx.fillRect(-hl + 6, -hw + 9, rm.length + 6, rm.width);
+    const rg = ctx.createLinearGradient(-hl, 0, hl, 0);
+    rg.addColorStop(0, '#9E5A1E');
+    rg.addColorStop(0.65, '#E39A4A');
+    rg.addColorStop(1, '#FFE066');
     ctx.fillStyle = rg;
-    ctx.fillRect(-rm.length * 0.5, -rm.width * 0.5, rm.length, rm.width);
+    ctx.fillRect(-hl, -hw, rm.length, rm.width);
+    ctx.strokeStyle = 'rgba(110, 58, 18, 0.45)'; ctx.lineWidth = 2.5;
+    for (let px = -hl + 18; px < hl - 10; px += 18) {
+      ctx.beginPath(); ctx.moveTo(px, -hw); ctx.lineTo(px, hw); ctx.stroke();
+    }
     ctx.strokeStyle = '#3A2347'; ctx.lineWidth = 4;
-    ctx.strokeRect(-rm.length * 0.5, -rm.width * 0.5, rm.length, rm.width);
-    ctx.fillStyle = '#3EE8FF';
-    ctx.beginPath();
-    ctx.moveTo(rm.length * 0.32, 0); ctx.lineTo(-rm.length * 0.08, -rm.width * 0.32); ctx.lineTo(-rm.length * 0.08, rm.width * 0.32);
-    ctx.closePath();
-    ctx.fill();
+    ctx.strokeRect(-hl, -hw, rm.length, rm.width);
+    ctx.strokeStyle = '#3EE8FF'; ctx.lineWidth = 7.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const ax of [-12, 14]) {
+      ctx.beginPath(); ctx.moveTo(ax - 12, -hw * 0.56); ctx.lineTo(ax + 10, 0); ctx.lineTo(ax - 12, hw * 0.56); ctx.stroke();
+    }
     ctx.fillStyle = '#FF4D6D';
-    ctx.fillRect(rm.length * 0.36, -rm.width * 0.5, 10, rm.width);
+    ctx.fillRect(hl - 10, -hw, 10, rm.width);
     ctx.restore();
   }
 
@@ -516,14 +479,16 @@ export function drawGroundPlane(ctx, state, proj, textures) {
     ctx.save();
     ctx.translate(sk.x, sk.y);
     ctx.rotate(sk.angle);
-    ctx.fillStyle = `rgba(34, 18, 38, ${sk.alpha})`;
-    ctx.fillRect(-9, -3.5, 18, 7);
+    ctx.fillStyle = `rgba(22, 10, 30, ${Math.min(0.88, sk.alpha * 1.28)})`;
+    ctx.fillRect(-11, -4.5, 22, 9);
+    if (sk.alpha > 0.4) {
+      ctx.fillStyle = `rgba(255, 168, 44, ${(sk.alpha - 0.35) * 0.7})`;
+      ctx.fillRect(-9, -1.5, 18, 3);
+    }
     ctx.restore();
   }
 
   drawPaintedShortcutHint(ctx, track.pointOnSpline(0.285), 'SHORTCUT', -0.45);
-  // Placed cleanly south of the chevron boost pad (u=0.964, offset=-58) so zero overlap occurs.
-  drawPaintedShortcutHint(ctx, track.pointOnSpline(0.949), 'CUT', -0.54);
   ctx.restore();
 }
 
